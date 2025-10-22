@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Cybersecurity</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+h1 { color: #2c3e50; }
+.question { margin-bottom: 20px; }
+.options { margin-left: 20px; }
+button { margin-top: 10px; padding: 5px 10px; }
+.correct { color: green; font-weight: bold; }
+.incorrect { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Quiz Cybersecurity</h1>
+<div id="quiz"></div>
+<script>
+const quizData = [
+  { question: "Il Cyberspace è caratterizzato da quale dominio principale?",
+    options: ["Fisico", "Elettronico e spettro elettromagnetico", "Sociale", "Legale"],
+    answer: 1 },
+  { question: "Qual è il vantaggio principale del Cyberspace?",
+    options: ["Tempistiche lente", "Azione istantanea senza limiti geografici", "Difficoltà di comunicazione", "Scarso riuso dei metodi"],
+    answer: 1 },
+  { question: "Quale delle seguenti NON è una caratteristica del Cyberspace?",
+    options: ["Fisica", "Logica", "Cognitiva", "Finanziaria"],
+    answer: 3 },
+  { question: "Lo Social Engineering serve a:",
+    options: ["Proteggere dati", "Studiare l’individuo per ricavarne informazioni utili", "Bloccare malware", "Aggiornare software"],
+    answer: 1 },
+  { question: "SCADA è un esempio di:",
+    options: ["Malware", "Infrastruttura critica", "Social Engineering", "Spear Phishing"],
+    answer: 1 },
+  { question: "Quale NON è un requisito di sicurezza del CIS?",
+    options: ["Prevenzione", "Protezione", "Resilienza", "Hacking"],
+    answer: 3 },
+  { question: "Information Assurance include tutti tranne:",
+    options: ["Riservatezza", "Integrità", "Disponibilità", "Phishing"],
+    answer: 3 },
+  { question: "Un attacco passivo si distingue perché:",
+    options: ["Modifica dati", "Osserva messaggi senza modifiche", "Invia malware", "Blocca la rete"],
+    answer: 1 },
+  { question: "Spear Phishing è:",
+    options: ["Un attacco passivo", "Una truffa e-mail mirata", "Un worm", "Un virus"],
+    answer: 1 },
+  { question: "Lo Sniffing consiste in:",
+    options: ["Intercettazione senza modificare messaggi", "Modifica messaggi", "Invio di malware", "Creazione di siti web falsi"],
+    answer: 0 },
+  { question: "Malware TROJAN si caratterizza per:",
+    options: ["Autopropagazione", "Azioni malevole nascoste in software legittimi", "Richiede clic dell’utente per attivarsi", "Intercettazione passiva"],
+    answer: 1 },
+  { question: "L’anello debole della sicurezza è:",
+    options: ["Hardware", "Software", "Essere umano", "Protocollo di rete"],
+    answer: 2 }
+];
+
+const quizDiv = document.getElementById('quiz');
+
+quizData.forEach((q, index) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<p>${index + 1}. ${q.question}</p>`;
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.innerText = opt;
+    btn.onclick = () => {
+      if(i === q.answer) {
+        btn.className = 'correct';
+        btn.innerText += ' ✅ Corretto';
+      } else {
+        btn.className = 'incorrect';
+        btn.innerText += ` ❌ Sbagliato. Risposta corretta: ${q.options[q.answer]}`;
+      }
+      Array.from(div.getElementsByTagName('button')).forEach(b => b.disabled = true);
+    };
+    div.appendChild(btn);
+  });
+  quizDiv.appendChild(div);
+});
+</script>
+</body>
+</html>
